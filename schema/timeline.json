@@ -29,6 +29,35 @@
       "$ref": "core.json#/defs/metadata"
     }
   },
+  "if": {
+    "required": [
+      "moments"
+    ],
+    "properties": {
+      "moments": {
+        "contains": {
+          "required": [
+            "predecessor"
+          ]
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "moments": {
+        "contains": {
+          "not": {
+            "required": [
+              "predecessor"
+            ]
+          }
+        },
+        "minContains": 1,
+        "maxContains": 1
+      }
+    }
+  },
   "defs": {
     "node-moment": {
       "required": [
@@ -61,7 +90,7 @@
             "rejected",
             "superseded"
           ],
-          "description": "The decision state of this moment as a possible future. proposed: under consideration. chosen: the selected future. rejected: considered and not selected. superseded: was chosen, then replaced by a different choice. Omit it on moments that are not alternatives."
+          "description": "The decision state of this moment as an alternative future. proposed: under consideration. chosen: the selected alternative. rejected: considered and not selected. superseded: was chosen, then replaced by a different alternative before it was in effect. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. Omit it on moments that are not alternatives."
         },
         "decision-reason": {
           "type": "string",
