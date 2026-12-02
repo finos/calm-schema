@@ -50,6 +50,23 @@
           },
           "description": "External links to ADRs (Architecture Decision Records) or similar documents that provide context or decisions related to why the architecture changed."
         },
+        "predecessor": {
+          "type": "string",
+          "description": "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline."
+        },
+        "decision-status": {
+          "enum": [
+            "proposed",
+            "chosen",
+            "rejected",
+            "superseded"
+          ],
+          "description": "The decision state of this moment as a possible future. proposed: under consideration. chosen: the selected future. rejected: considered and not selected. superseded: was chosen, then replaced by a different choice. Omit it on moments that are not alternatives."
+        },
+        "decision-reason": {
+          "type": "string",
+          "description": "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs."
+        },
         "interfaces": false
       }
     }

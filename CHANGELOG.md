@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.4
+
+### Timeline Schema Concepts
+
+A timeline can branch into a tree of moments, to show alternative futures of an architecture. Three
+optional properties are added to a moment. Every valid 1.3 timeline is also valid in 1.4.
+
+* `predecessor` - the `unique-id` of the moment that this moment follows. Moments that have the same
+  predecessor are alternative futures. If no moment has a predecessor, the order of `moments` is the
+  order of the timeline, as in 1.3.
+* `decision-status` - `proposed`, `chosen`, `rejected` or `superseded`. Rejected and superseded
+  moments stay in the timeline as a record of the options that were considered.
+* `decision-reason` - why the moment has its decision status.
+
+JSON Schema cannot check the tree. The tools check it: every `predecessor` names a moment, there are
+no cycles, there is one root, and the path from the root to `current-moment` has no `rejected` or
+`superseded` moment. See `examples/timelines/`.
+
 ## 1.3
 
 CALM v1.3 is a minor revision of 1.2. It adds two optional properties to decorators. Every valid
