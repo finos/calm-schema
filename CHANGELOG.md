@@ -21,6 +21,12 @@ If one moment has a `predecessor`, the schema requires exactly one moment withou
 tools check the rest of the tree: every `predecessor` names a moment, there are no cycles, and the
 decision states agree with each other and with `current-moment`. See `examples/timelines/`.
 
+Tools that support only 1.3 ignore `predecessor` and show the moments in array order. So that they
+show the real history first, list the moments in this order: the moments from the root to
+`current-moment`, then the moments after it that are not `rejected` or `superseded`, then the
+`rejected` and `superseded` moments. Tools that support 1.4 ignore the array order when a moment has
+a `predecessor`.
+
 ## 1.3
 
 CALM v1.3 is a minor revision of 1.2. It adds two optional properties to decorators. Every valid

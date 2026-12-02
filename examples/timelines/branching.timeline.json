@@ -24,21 +24,6 @@
       }
     },
     {
-      "unique-id": "v3-self-hosted-kafka",
-      "node-type": "moment",
-      "name": "Events on self-hosted Kafka",
-      "description": "The services publish events to a Kafka cluster that the platform team operates.",
-      "predecessor": "v2-microservices",
-      "decision-status": "superseded",
-      "decision-reason": "Chosen first. Replaced by managed Kafka, because the platform team cannot staff an on-call rota for the cluster.",
-      "details": {
-        "detailed-architecture": "architectures/v3-self-hosted-kafka.json"
-      },
-      "adrs": [
-        "https://example.com/adr/021-event-broker.md"
-      ]
-    },
-    {
       "unique-id": "v3-managed-kafka",
       "node-type": "moment",
       "name": "Events on managed Kafka",
@@ -50,21 +35,6 @@
       },
       "adrs": [
         "https://example.com/adr/024-managed-event-broker.md"
-      ]
-    },
-    {
-      "unique-id": "v3-pulsar",
-      "node-type": "moment",
-      "name": "Events on Pulsar",
-      "description": "The services publish events to an Apache Pulsar cluster.",
-      "predecessor": "v2-microservices",
-      "decision-status": "rejected",
-      "decision-reason": "No approved managed offering, and the team has no Pulsar experience.",
-      "details": {
-        "detailed-architecture": "architectures/v3-pulsar.json"
-      },
-      "adrs": [
-        "https://example.com/adr/021-event-broker.md"
       ]
     },
     {
@@ -88,6 +58,36 @@
       "details": {
         "detailed-architecture": "architectures/v4-ledger-cdc.json"
       }
+    },
+    {
+      "unique-id": "v3-self-hosted-kafka",
+      "node-type": "moment",
+      "name": "Events on self-hosted Kafka",
+      "description": "The services publish events to a Kafka cluster that the platform team operates.",
+      "predecessor": "v2-microservices",
+      "decision-status": "superseded",
+      "decision-reason": "Chosen first. Replaced by managed Kafka, because the platform team cannot staff an on-call rota for the cluster.",
+      "details": {
+        "detailed-architecture": "architectures/v3-self-hosted-kafka.json"
+      },
+      "adrs": [
+        "https://example.com/adr/021-event-broker.md"
+      ]
+    },
+    {
+      "unique-id": "v3-pulsar",
+      "node-type": "moment",
+      "name": "Events on Pulsar",
+      "description": "The services publish events to an Apache Pulsar cluster.",
+      "predecessor": "v2-microservices",
+      "decision-status": "rejected",
+      "decision-reason": "No approved managed offering, and the team has no Pulsar experience.",
+      "details": {
+        "detailed-architecture": "architectures/v3-pulsar.json"
+      },
+      "adrs": [
+        "https://example.com/adr/021-event-broker.md"
+      ]
     }
   ]
 }
