@@ -5,16 +5,19 @@
 ### Timeline Schema Concepts
 
 A timeline can branch into a tree of moments, to show alternative futures of an architecture. Three
-optional properties are added to a moment. A 1.3 timeline is also valid in 1.4, unless it already used
-one of the three property names with a value that 1.4 does not allow.
+optional properties are added to a moment. A 1.3 timeline is also valid in 1.4, unless it uses one of
+the three property names with a value that 1.4 does not allow, or it uses `predecessor` and does not
+have exactly one moment without it.
 
 * `predecessor` - the `unique-id` of the moment that this moment follows. Moments that have the same
   predecessor are alternative futures. If no moment has a predecessor, the order of `moments` is the
   order of the timeline, as in 1.3.
-* `decision-status` - `proposed`, `chosen`, `rejected` or `superseded`. Rejected and superseded
-  moments stay in the timeline as a record of the options that were considered. `superseded` means
+* `decision-status` - `proposed`, `chosen`, `rejected` or `withdrawn`. Rejected and withdrawn
+  moments stay in the timeline as a record of the options that were considered. `withdrawn` means
   that the moment was chosen, then replaced before it was in effect. A moment that was in effect and
-  was then replaced stays in the history, and the moment that replaced it follows it.
+  was then replaced stays in the history, and the moment that replaced it follows it. A moment on the
+  path from the root to `current-moment` has no `decision-status`, or `chosen` if it was one of
+  several alternatives.
 * `decision-reason` - why the moment has its decision status.
 
 If one moment has a `predecessor`, the schema requires exactly one moment without one: the root. The
@@ -23,8 +26,8 @@ decision states agree with each other and with `current-moment`. See `examples/t
 
 Tools that support only 1.3 ignore `predecessor` and show the moments in array order. So that they
 show the real history first, list the moments in this order: the moments from the root to
-`current-moment`, then the moments after it that are not `rejected` or `superseded`, then the
-`rejected` and `superseded` moments. Tools that support 1.4 ignore the array order when a moment has
+`current-moment`, then the moments after it that are not `rejected` or `withdrawn`, then the
+`rejected` and `withdrawn` moments. Tools that support 1.4 ignore the array order when a moment has
 a `predecessor`.
 
 ## 1.3
