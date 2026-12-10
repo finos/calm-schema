@@ -5,6 +5,13 @@
 CALM v1.4 is a minor revision of 1.3. A decorator can target a flow document, and a flow document can name
 its architecture. Every valid 1.3 architecture and decorator is also valid in 1.4.
 
+### Core Schema Concepts
+
+* `core.json` no longer declares a property named `additionalProperties`. The line did not close the
+  root object. It rejected each `additionalProperties` keyword in a pattern, so a pattern can now set
+  `additionalProperties` to an object schema. A closed root would reject the keywords of a pattern,
+  because `calm.json` applies `core.json` to patterns.
+
 ### Decorator Schema Concepts
 
 * `target-type` - adds `flow`. A decorator with `["flow"]` targets flow documents. `applies-to` then holds

@@ -45,8 +45,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "minItems": 1,
-                    "description": "Array of unique-ids referencing nodes, relationships, flows, or other architecture elements. For a flow document target, the flow unique-id and the ids of the architecture elements that the flow names"
+                    "description": "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names"
                 },
                 "data": {
                     "type": "object",
@@ -58,7 +57,6 @@
                 "unique-id",
                 "type",
                 "target",
-                "applies-to",
                 "data"
             ],
             "additionalProperties": false

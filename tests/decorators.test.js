@@ -42,6 +42,17 @@ test('target-type accepts architecture and flow, at least once, with no duplicat
     }
 });
 
+test('a decorator for the whole target can omit applies-to or leave it empty', () => {
+    const { 'applies-to': _, ...wholeTarget } = decorator;
+    assert.ok(validateDecorator(wholeTarget), JSON.stringify(validateDecorator.errors));
+    assert.ok(validateDecorator({ ...decorator, 'applies-to': [] }), JSON.stringify(validateDecorator.errors));
+});
+
+test('applies-to holds only string ids', () => {
+    assert.equal(validateDecorator({ ...decorator, 'applies-to': [42] }), false);
+    assert.equal(validateDecorator({ ...decorator, 'applies-to': 'conference-signup' }), false);
+});
+
 test('a decorator still rejects other properties', () => {
     assert.equal(validateDecorator({ ...decorator, owner: 'team-a' }), false);
 });
