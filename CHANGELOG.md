@@ -1,22 +1,5 @@
 # Changelog
 
-## 1.4
-
-### Core Schema Concepts
-
-* `protocol` - removed from relationships, with its definition (`defs/protocol`). The fixed list of
-  12 values did not cover the protocols that architectures use. Use interfaces: give the node an
-  interface that describes the protocol, and name that interface in the `source` or `destination`
-  of a `connects` relationship.
-
-A 1.3 architecture that sets `protocol` on a relationship is still valid in 1.4, because a
-relationship allows additional properties. The schema no longer checks the value, and tools can
-ignore it. Move the protocol to an interface.
-
-A pattern that references `defs/protocol` or `defs/relationship/properties/protocol` in 1.3 stays
-valid while it references 1.3. If you move the pattern to 1.4, remove that reference, or define the
-constraint in the pattern, for example `"protocol": { "const": "HTTPS" }`.
-
 ## 1.3
 
 CALM v1.3 is a minor revision of 1.2. It adds two optional properties to decorators. Every valid
