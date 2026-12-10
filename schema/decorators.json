@@ -44,8 +44,7 @@
                     "items": {
                         "type": "string"
                     },
-                    "minItems": 1,
-                    "description": "Array of unique-ids referencing nodes, relationships, flows, or other architecture elements"
+                    "description": "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target"
                 },
                 "data": {
                     "type": "object",
@@ -57,7 +56,6 @@
                 "unique-id",
                 "type",
                 "target",
-                "applies-to",
                 "data"
             ],
             "additionalProperties": false
