@@ -23,8 +23,9 @@ fixes for a minor release (finos/architecture-as-code#3991): a standalone flow d
   valid while it references 1.3. If you move the pattern to 1.4, remove that reference, or define
   the constraint in the pattern, for example `"protocol": { "const": "HTTPS" }`.
 * `core.json` no longer declares a property named `additionalProperties`. The line did not close the
-  root object: it only refused a property with that name. The root stays open, because a closed root
-  would reject the keywords of a pattern, and `calm.json` applies `core.json` to patterns.
+  root object. It rejected each `additionalProperties` keyword in a pattern, so a pattern can now set
+  `additionalProperties` to an object schema. A closed root would reject the keywords of a pattern,
+  because `calm.json` applies `core.json` to patterns.
 
 ### Decorator Schema Concepts
 
