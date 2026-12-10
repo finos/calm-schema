@@ -24,12 +24,13 @@
                     "items": {
                         "type": "string",
                         "enum": [
-                            "architecture"
+                            "architecture",
+                            "flow"
                         ]
                     },
                     "minItems": 1,
                     "uniqueItems": true,
-                    "description": "Optional array of the types of CALM document that this decorator can target. The only type is architecture, because applies-to holds the unique-ids of architecture elements."
+                    "description": "Optional array of the types of CALM document that this decorator can target: architecture, or flow for a flow document that names its architecture in architecture-url."
                 },
                 "target": {
                     "type": "array",
@@ -37,14 +38,14 @@
                         "type": "string"
                     },
                     "minItems": 1,
-                    "description": "Array of file paths or URLs referencing the CALM architectures this decorator targets"
+                    "description": "Array of file paths or URLs referencing the CALM architectures or flow documents this decorator targets"
                 },
                 "applies-to": {
                     "type": "array",
                     "items": {
                         "type": "string"
                     },
-                    "description": "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target"
+                    "description": "Optional array of unique-ids referencing nodes, relationships, flows, or other architecture elements. A missing or empty applies-to means the decorator applies to the whole target. For a flow document target, it holds the flow unique-id and the ids of the architecture elements that the flow names"
                 },
                 "data": {
                     "type": "object",
