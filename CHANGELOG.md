@@ -1,5 +1,112 @@
 # Changelog
 
+## 1.4
+
+CALM v1.4 is a minor revision of 1.3. Every valid 1.3 architecture and decorator is also
+valid in 1.4. Two changes check documents that 1.3 did not define, and governance agreed them as
+fixes for a minor release (finos/architecture-as-code#3991): a standalone flow document can fail
+(see Flow Schema Concepts), and a timeline that already uses `predecessor`, `decision-status` or
+`decision-reason` with another meaning can fail (see Timeline Schema Concepts).
+
+### Core Schema Concepts
+
+* `protocol` - removed from relationships, with its definition (`defs/protocol`). The fixed list of 12
+  values did not cover the protocols that architectures use. Use interfaces: give the node an
+  interface that describes the protocol, and name that interface in the `source` or `destination` of
+  a `connects` relationship.
+
+  A 1.3 architecture that sets `protocol` on a relationship is still valid in 1.4, because a
+  relationship allows additional properties. The schema no longer checks the value, and tools can
+  ignore it. Move the protocol to an interface.
+
+  A pattern that references `defs/protocol` or `defs/relationship/properties/protocol` in 1.3 stays
+  valid while it references 1.3. If you move the pattern to 1.4, remove that reference, or define
+  the constraint in the pattern, for example `"protocol": { "const": "HTTPS" }`.
+* `core.json` no longer declares a property named `additionalProperties`. The line did not close the
+  root object: it only refused a property with that name. The root stays open, because a closed root
+  would reject the keywords of a pattern, and `calm.json` applies `core.json` to patterns.
+
+### Decorator Schema Concepts
+
+* `applies-to` - optional. A decorator with no `applies-to`, or an empty one, applies to the whole
+  target, for example a validation result for the whole architecture. A standard that needs
+  `applies-to` can require it: the control evaluation standard does.
+* `target-type` - adds `flow`. A decorator with `["flow"]` targets flow documents. `applies-to` then
+  holds the flow `unique-id` and the ids of the architecture elements that the flow names.
+
+### Flow Schema Concepts
+
+* Flow document - the root of `flow.json` now validates a flow in a document of its own
+  (`defs/flow-document`). It has the properties of `defs/flow`, and optional `$schema`, `$id` and
+  `architecture-url`. In 1.3 the root had no definition, so any JSON passed. `defs/flow`, for flows
+  embedded in an architecture, does not change.
+
+  A standalone flow fails in 1.4 if it does not have `unique-id`, `name`, `description` and
+  `transitions`, or if it has other properties. Add the missing properties, and move the other
+  properties into `metadata`.
+* `architecture-url` - the URL or path of the architecture whose relationships the transitions name.
+  A URL with a version resolves to that version. A URL with no version resolves to the latest
+  version.
+
+### Timeline Schema Concepts
+
+A timeline can branch into a tree of moments, to show alternative futures of an architecture. Three
+optional properties are added to a moment. A 1.3 timeline is also valid in 1.4, unless it uses one of
+the three property names with a value that 1.4 does not allow, or it uses `predecessor` and does not
+have exactly one moment without it. To move such a timeline to 1.4, rename the property, for example
+into `metadata`.
+
+* `predecessor` - the `unique-id` of the moment that this moment follows. Moments that have the same
+  predecessor are alternative futures. If no moment has a predecessor, the order of `moments` is the
+  order of the timeline, as in 1.3.
+* `decision-status` - `proposed`, `chosen`, `rejected` or `withdrawn`. Rejected and withdrawn
+  moments stay in the timeline as a record of the options that were considered. `withdrawn` means
+  that the moment was chosen, then replaced before it was in effect. A moment that was in effect and
+  was then replaced stays in the history, and the moment that replaced it follows it. A moment on the
+  path from the root to `current-moment` has no `decision-status`, or `chosen` if it was one of
+  several alternatives.
+* `decision-reason` - why the moment has its decision status.
+
+If one moment has a `predecessor`, the schema requires exactly one moment without one: the root. The
+schema cannot check the rest of the tree. Tools that support 1.4 must check that every `predecessor`
+names a moment, that there are no cycles, and that the decision states agree with each other and with
+`current-moment`. The tools in finos/architecture-as-code do not do these checks yet. See
+`examples/timelines/`.
+
+Tools that support only 1.3 ignore `predecessor` and show the moments in array order. So that they
+show the real history first, list the moments in this order: the moments from the root to
+`current-moment`, then the moments after it that are not `rejected` or `withdrawn`, then the
+`rejected` and `withdrawn` moments. Tools that support 1.4 ignore the array order when a moment has
+a `predecessor`.
+
+### Units Schema Concepts
+
+* `cron-expression` - the pattern follows the GNU crontab rules: `*`, numbers, ranges, lists, a
+  `/step` after `*` or a range, and one three-letter month or day name in any case. Day of month 0,
+  month 0 and day of week 7 are valid. The 1.3 pattern accepted digits only, so it refused its own
+  examples. Every expression that 1.3 accepts is also valid in 1.4.
+* The root of `units.json` no longer has `additionalProperties: false`. It had no `properties`
+  beside it, so it refused every object with a key when the file was used directly. It did not
+  change the validation of a CALM document.
+
+### Evidence Schema Concepts
+
+* `evidence.json` - deprecated. It overlaps the control evaluation decorator standard, and 2.0 removes
+  it. The validation rules of `evidence.json` do not change in 1.4, and tools can show
+  `deprecated: true` as a warning.
+
+To record the result of a control check, use a decorator that conforms to the control evaluation
+standard (`standards/control-evaluation/`) instead of an evidence document:
+
+1. Use the `unique-id` of the evidence as the `unique-id` of the decorator.
+2. Find the control in the target architecture. Put its key in `data.control.unique-id` and the URL
+   of its requirement in `data.control.requirement-url`. `control-config-url` names a control
+   configuration, so it does not map to these fields directly.
+3. Put the evidence files in one report or manifest. Put its URI in `data.report-uri` and its
+   SHA-256 digest in `data.report-sha256`. An evidence document has no digest, so calculate it.
+4. Add the fields that an evidence document does not have: `data.status`, `data.evaluated-at` and
+   `data.engine`. See the examples in `standards/control-evaluation/examples/`.
+
 ## 1.3
 
 CALM v1.3 is a minor revision of 1.2. It adds two optional properties to decorators. Every valid
