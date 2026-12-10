@@ -57,3 +57,33 @@ test('every schema document declares a unique $id', () => {
         ids.set(schema.$id, file);
     }
 });
+
+test('every example in a schema document is valid against the definition that holds it', () => {
+    const files = listJsonFiles(schemaDir);
+    const ajv = new Ajv2020({ strict: false });
+    addFormats(ajv);
+    const schemas = files.map((file) => JSON.parse(readFileSync(file, 'utf-8')));
+    for (const schema of schemas) {
+        ajv.addSchema(schema, schema.$id);
+    }
+
+    const checkExamples = (node, pointer, id) => {
+        if (!node || typeof node !== 'object') {
+            return;
+        }
+        if (!Array.isArray(node) && Array.isArray(node.examples)) {
+            const validate = ajv.getSchema(`${id}#${pointer}`);
+            for (const example of node.examples) {
+                assert.ok(validate(example), `${id}#${pointer}: ${JSON.stringify(example)} ${JSON.stringify(validate.errors)}`);
+            }
+        }
+        for (const [key, child] of Object.entries(node)) {
+            if (!['examples', 'const', 'enum', 'default'].includes(key)) {
+                checkExamples(child, `${pointer}/${key.replaceAll('~', '~0').replaceAll('/', '~1')}`, id);
+            }
+        }
+    };
+    for (const schema of schemas) {
+        checkExamples(schema, '', schema.$id);
+    }
+});
