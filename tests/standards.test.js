@@ -113,7 +113,7 @@ test('the deployment standard requires target-type, the type deployment and a st
     }
 });
 
-test('the control-evaluation standard requires a fully qualified requirement-url, and findings when not met', () => {
+test('the control-evaluation standard requires applies-to, a fully qualified requirement-url, and findings when not met', () => {
     const example = readJson(path.join(standardsDir, 'control-evaluation', 'examples', 'ledger-change-not-met.decorator.json'));
     const validate = ajv.getSchema(example.$schema);
     const withoutTargetType = structuredClone(example);
@@ -126,8 +126,12 @@ test('the control-evaluation standard requires a fully qualified requirement-url
     relativeRequirement.data.control['requirement-url'] = '/calm/domains/sdlc/controls/code-review/requirement/versions/1.0.0';
     const withoutStatus = structuredClone(example);
     delete withoutStatus.data.status;
+    const withoutAppliesTo = structuredClone(example);
+    delete withoutAppliesTo['applies-to'];
     for (const invalid of [
         withoutTargetType,
+        withoutAppliesTo,
+        { ...example, 'applies-to': [] },
         withoutFindings,
         noFindings,
         relativeRequirement,
