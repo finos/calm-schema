@@ -102,7 +102,7 @@
     "cron-expression": {
       "type": "string",
       "title": "Cron Expression",
-      "description": "A valid Unix-style cron expression: minute, hour, day of month, month and day of week. A field is *, a number, a range or a comma-separated list of these. A * or a range can have a /step. The month and the day of week can also be one three-letter name in any case. Day of week 0 and 7 are Sunday.",
+      "description": "A Unix-style cron expression with the five time and date fields of GNU crontab: https://www.gnu.org/software/mcron/manual/html_node/Crontab-file.html",
       "pattern": "^((\\*(/0*[1-9]\\d*)?|([0-5]?\\d)(-([0-5]?\\d)(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([0-5]?\\d)(-([0-5]?\\d)(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|([01]?\\d|2[0-3])(-([01]?\\d|2[0-3])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([01]?\\d|2[0-3])(-([01]?\\d|2[0-3])(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|([012]?\\d|3[01])(-([012]?\\d|3[01])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([012]?\\d|3[01])(-([012]?\\d|3[01])(/0*[1-9]\\d*)?)?))*)\\s+((\\*(/0*[1-9]\\d*)?|(0?\\d|1[0-2])(-(0?\\d|1[0-2])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|(0?\\d|1[0-2])(-(0?\\d|1[0-2])(/0*[1-9]\\d*)?)?))*|[Jj][Aa][Nn]|[Ff][Ee][Bb]|[Mm][Aa][Rr]|[Aa][Pp][Rr]|[Mm][Aa][Yy]|[Jj][Uu][Nn]|[Jj][Uu][Ll]|[Aa][Uu][Gg]|[Ss][Ee][Pp]|[Oo][Cc][Tt]|[Nn][Oo][Vv]|[Dd][Ee][Cc])\\s+((\\*(/0*[1-9]\\d*)?|([0-7])(-([0-7])(/0*[1-9]\\d*)?)?)(,(\\*(/0*[1-9]\\d*)?|([0-7])(-([0-7])(/0*[1-9]\\d*)?)?))*|[Ss][Uu][Nn]|[Mm][Oo][Nn]|[Tt][Uu][Ee]|[Ww][Ee][Dd]|[Tt][Hh][Uu]|[Ff][Rr][Ii]|[Ss][Aa][Tt])$",
       "examples": [
         "0 0 * * 0",
