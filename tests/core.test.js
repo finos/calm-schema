@@ -36,6 +36,7 @@ test('a pattern validates against calm.json', () => {
     assert.ok(validateAgainstCalm(pattern), JSON.stringify(validateAgainstCalm.errors));
 });
 
-test('core.json does not declare a property named additionalProperties', () => {
-    assert.equal('additionalProperties' in core.properties, false);
+test('a pattern can set additionalProperties to a schema', () => {
+    const valid = validateAgainstCalm({ ...pattern, additionalProperties: { type: 'string' } });
+    assert.ok(valid, JSON.stringify(validateAgainstCalm.errors));
 });
