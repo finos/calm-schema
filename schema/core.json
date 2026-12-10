@@ -149,9 +149,6 @@
             }
           ]
         },
-        "protocol": {
-          "$ref": "#/defs/protocol"
-        },
         "metadata": {
           "$ref": "#/defs/metadata"
         },
@@ -164,22 +161,6 @@
         "relationship-type"
       ],
       "additionalProperties": true
-    },
-    "protocol": {
-      "enum": [
-        "HTTP",
-        "HTTPS",
-        "FTP",
-        "SFTP",
-        "JDBC",
-        "WebSocket",
-        "SocketIO",
-        "LDAP",
-        "AMQP",
-        "TLS",
-        "mTLS",
-        "TCP"
-      ]
     },
     "node-type-definition": {
       "anyOf": [
