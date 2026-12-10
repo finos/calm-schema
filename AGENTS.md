@@ -23,7 +23,7 @@ all hold the same content.
 |---|---|---|
 | [calm-governance](https://github.com/finos/calm-governance) | Project-wide governance, the Maintainer roster, contribution guidelines, the Code of Conduct. No code | Governance and roster changes |
 | [calm-schema](https://github.com/finos/calm-schema) | This repository | Schema changes, schema releases, interface definitions |
-| [architecture-as-code](https://github.com/finos/architecture-as-code) | The tools: CLI, server, shared libraries, data models, widgets, CALM Hub and its UI, the VS Code extension, CALM Studio, CALM Guard, the docs site and CALM Lab. They get the schema from the npm package | Tool changes, the documentation site, examples that the tools use |
+| [architecture-as-code](https://github.com/finos/architecture-as-code) | The tools: CLI, server, shared libraries, data models, widgets, CALM Hub and its UI, the VS Code extension, CALM Studio, the docs site and CALM Lab. They get the schema from the npm package | Tool changes, the documentation site, examples that the tools use |
 
 ## Working across the repositories
 
