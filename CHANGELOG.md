@@ -60,10 +60,11 @@ into `metadata`.
 * `predecessor` - the `unique-id` of the moment that this moment follows. Moments that have the same
   predecessor are alternative futures. If no moment has a predecessor, the order of `moments` is the
   order of the timeline, as in 1.3.
-* `decision-status` - `proposed`, `chosen`, `rejected` or `withdrawn`. Rejected and withdrawn
-  moments stay in the timeline as a record of the options that were considered. `withdrawn` means
-  that the moment was chosen, then replaced before it was in effect. A moment that was in effect and
-  was then replaced stays in the history, and the moment that replaced it follows it. A moment on the
+* `decision-status` - `proposed`, `chosen` or `rejected`. `chosen` and `rejected` apply to the
+  alternatives at a branch. Rejected moments stay in the timeline as a record of the options that
+  were considered. A decision that changes before it is in effect is removed in a new version of the
+  timeline, and the version history keeps the change of approach. A moment that was in effect and was
+  then replaced stays in the history, and the moment that replaced it follows it. A moment on the
   path from the root to `current-moment` has no `decision-status`, or `chosen` if it was one of
   several alternatives.
 * `decision-reason` - why the moment has its decision status.
@@ -76,8 +77,8 @@ names a moment, that there are no cycles, and that the decision states agree wit
 
 Tools that support only 1.3 ignore `predecessor` and show the moments in array order. So that they
 show the real history first, list the moments in this order: the moments from the root to
-`current-moment`, then the moments after it that are not `rejected` or `withdrawn`, then the
-`rejected` and `withdrawn` moments. Tools that support 1.4 ignore the array order when a moment has
+`current-moment`, then the moments after it that are not `rejected`, then the `rejected` moments.
+Tools that support 1.4 ignore the array order when a moment has
 a `predecessor`.
 
 ### Units Schema Concepts
