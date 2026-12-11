@@ -47,8 +47,8 @@ test('a timeline without the new properties is still valid', () => {
     assert.ok(validateTimeline(legacy), JSON.stringify(validateTimeline.errors));
 });
 
-test('decision-status accepts only proposed, chosen, rejected and withdrawn', () => {
-    for (const status of ['draft', 'accepted', 'superseded', 'Chosen', '', 1]) {
+test('decision-status accepts only proposed, chosen and rejected', () => {
+    for (const status of ['withdrawn', 'draft', 'accepted', 'superseded', 'Chosen', '', 1]) {
         assert.equal(validateTimeline(withMoment(branching, 3, { 'decision-status': status })), false, JSON.stringify(status));
     }
 });
