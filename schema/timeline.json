@@ -29,6 +29,35 @@
       "$ref": "core.json#/defs/metadata"
     }
   },
+  "if": {
+    "required": [
+      "moments"
+    ],
+    "properties": {
+      "moments": {
+        "contains": {
+          "required": [
+            "predecessor"
+          ]
+        }
+      }
+    }
+  },
+  "then": {
+    "properties": {
+      "moments": {
+        "contains": {
+          "not": {
+            "required": [
+              "predecessor"
+            ]
+          }
+        },
+        "minContains": 1,
+        "maxContains": 1
+      }
+    }
+  },
   "defs": {
     "node-moment": {
       "required": [
@@ -49,6 +78,22 @@
             "type": "string"
           },
           "description": "External links to ADRs (Architecture Decision Records) or similar documents that provide context or decisions related to why the architecture changed."
+        },
+        "predecessor": {
+          "type": "string",
+          "description": "The unique-id of the moment that this moment follows. Moments that have the same predecessor are alternative futures. If one moment in a timeline has a predecessor, all moments except one root moment must have one, and the moments make a tree. If no moment has a predecessor, the order of the moments array is the order of the timeline."
+        },
+        "decision-status": {
+          "enum": [
+            "proposed",
+            "chosen",
+            "rejected"
+          ],
+          "description": "The decision state of a future moment. proposed: under consideration. chosen: the alternative selected at a branch. rejected: an alternative considered at a branch and not selected. A decision that changes before it is in effect is removed in a new version of the timeline. A moment that was in effect and was then replaced keeps its place in the history, and the moment that replaced it follows it. A moment on the path from the root to current-moment has no decision-status, or chosen if it was one of several alternatives."
+        },
+        "decision-reason": {
+          "type": "string",
+          "description": "Why this moment has its decision-status, for example why it was rejected. For the full decision record, link an ADR in adrs."
         },
         "interfaces": false
       }

@@ -1,0 +1,35 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm-timeline.json",
+  "current-moment": "v2-separated-db",
+  "moments": [
+    {
+      "unique-id": "v1-monolith",
+      "node-type": "moment",
+      "name": "Monolith",
+      "description": "One application serves all functions.",
+      "valid-from": "2020-01-15",
+      "details": {
+        "detailed-architecture": "architectures/v1-monolith.json"
+      }
+    },
+    {
+      "unique-id": "v2-separated-db",
+      "node-type": "moment",
+      "name": "Separate database",
+      "description": "The database moves to dedicated instances.",
+      "valid-from": "2022-06-20",
+      "details": {
+        "detailed-architecture": "architectures/v2-separated-db.json"
+      }
+    },
+    {
+      "unique-id": "v3-microservices",
+      "node-type": "moment",
+      "name": "Microservices (planned)",
+      "description": "The monolith is divided into domain services behind an API gateway.",
+      "details": {
+        "detailed-architecture": "architectures/v3-microservices.json"
+      }
+    }
+  ]
+}

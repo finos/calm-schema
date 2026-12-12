@@ -1,0 +1,78 @@
+{
+  "$schema": "https://calm.finos.org/release/1.4/meta/calm-timeline.json",
+  "current-moment": "v2-microservices",
+  "moments": [
+    {
+      "unique-id": "v1-monolith",
+      "node-type": "moment",
+      "name": "Monolith",
+      "description": "One application serves all payment functions.",
+      "valid-from": "2022-03-01",
+      "details": {
+        "detailed-architecture": "architectures/v1-monolith.json"
+      }
+    },
+    {
+      "unique-id": "v2-microservices",
+      "node-type": "moment",
+      "name": "Microservices",
+      "description": "Payment functions run as separate services that call each other directly.",
+      "predecessor": "v1-monolith",
+      "valid-from": "2024-05-13",
+      "details": {
+        "detailed-architecture": "architectures/v2-microservices.json"
+      }
+    },
+    {
+      "unique-id": "v3-managed-kafka",
+      "node-type": "moment",
+      "name": "Events on managed Kafka",
+      "description": "The services publish events to a cloud-managed Kafka service.",
+      "predecessor": "v2-microservices",
+      "decision-status": "chosen",
+      "details": {
+        "detailed-architecture": "architectures/v3-managed-kafka.json"
+      },
+      "adrs": [
+        "https://example.com/adr/024-managed-event-broker.md"
+      ]
+    },
+    {
+      "unique-id": "v4-event-sourced-ledger",
+      "node-type": "moment",
+      "name": "Event-sourced ledger",
+      "description": "The ledger service rebuilds its state from the payment event stream.",
+      "predecessor": "v3-managed-kafka",
+      "decision-status": "proposed",
+      "details": {
+        "detailed-architecture": "architectures/v4-event-sourced-ledger.json"
+      }
+    },
+    {
+      "unique-id": "v4-ledger-cdc",
+      "node-type": "moment",
+      "name": "Ledger change data capture",
+      "description": "The ledger keeps its database and publishes its changes to the event stream.",
+      "predecessor": "v3-managed-kafka",
+      "decision-status": "proposed",
+      "details": {
+        "detailed-architecture": "architectures/v4-ledger-cdc.json"
+      }
+    },
+    {
+      "unique-id": "v3-pulsar",
+      "node-type": "moment",
+      "name": "Events on Pulsar",
+      "description": "The services publish events to an Apache Pulsar cluster.",
+      "predecessor": "v2-microservices",
+      "decision-status": "rejected",
+      "decision-reason": "No approved managed offering, and the team has no Pulsar experience.",
+      "details": {
+        "detailed-architecture": "architectures/v3-pulsar.json"
+      },
+      "adrs": [
+        "https://example.com/adr/021-event-broker.md"
+      ]
+    }
+  ]
+}
